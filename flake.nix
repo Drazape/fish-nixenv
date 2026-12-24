@@ -53,12 +53,21 @@
                   							install-components conf{.d,}
                 '';
 
-							meta = {
-								description = "Add Fish plugin development support to Direnv";
-								homepage = "https://github.com/Drazape/fish-nixenv";
-								license = lib.licenses.mit;
-								platforms = lib.platforms.linux;
-							};
+							meta =
+								lib.fixedPoints.fix (self: {
+									description = "Add Fish plugin development support to Direnv";
+									longDescription = ''
+										Fish plugin to create Nix development environments for Fish projects with Direnv compatibility.
+
+										It makes Fish functions, completions, and shell initialization scripts from the Nix development environment available in the current Fish session.
+									'';
+									branch = "main";
+									homepage = "https://github.com/Drazape/fish-nixenv";
+									changelog = self.homepage + "/releases";
+									license = lib.licenses.mit;
+									sourceProvenance = [lib.sourceTypes.fromSource];
+									platforms = lib.platforms.linux;
+								});
 						};
 				};
 			};
