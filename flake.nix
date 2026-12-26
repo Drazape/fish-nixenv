@@ -57,10 +57,10 @@
 								lib.fixedPoints.fix (self: {
 									description = "Add Fish plugin development support to Direnv";
 									longDescription = ''
-										Fish plugin to create Nix development environments for Fish projects with Direnv compatibility.
+                                        Fish plugin to create Nix development environments for Fish projects with Direnv compatibility.
 
-										It makes Fish functions, completions, and shell initialization scripts from the Nix development environment available in the current Fish session.
-									'';
+                                        It makes Fish functions, completions, and shell initialization scripts from the Nix development environment available in the current Fish session.
+                                    '';
 									branch = "main";
 									homepage = "https://github.com/Drazape/fish-nixenv";
 									changelog = self.homepage + "/releases";
