@@ -43,18 +43,7 @@ inputs = {
 …
 ```
 
-2. Install the `default` package in your system environment from the added input in a module.
-```nix
-{ inputs, pkgs, ... }: {
-	environment.systemPackages = [
-		…
-		inputs.fish-nixenv.packages.${pkgs.stdenv.hostPlatform.system}.default
-		…
-	];
-}
-```
-
-Alternatively, add the flake's overlay and install `pkgs.fish-nixenv`.
+2. Apply the flake's overlay and install `pkgs.fish-nixenv` in a module.
 ```nix
 { inputs, pkgs, ... }: {
 	nixpkgs.overlays = [
