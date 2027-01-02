@@ -7,6 +7,12 @@
 			owner = "hercules-ci";
 			repo = "flake-parts";
 		};
+		treefmt-nix = {
+			type = "github";
+			owner = "numtide";
+			repo = "treefmt-nix";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 		nixpkgs = {
 			type = "github";
 			owner = "NixOS";
@@ -18,6 +24,9 @@
 	outputs = inputs @ {flake-parts, ...}:
 		flake-parts.lib.mkFlake {inherit inputs;} {
 			systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin"];
+			imports = [
+				inputs.treefmt-nix.flakeModule
+			];
 			perSystem = {
 				self',
 				pkgs,
@@ -25,6 +34,21 @@
 				lib,
 				...
 			}: {
+				treefmt.config = {
+					projectRootFile = "flake.nix";
+					programs =
+						lib.attrsets.genAttrs
+						[
+							# Nix
+							"alejandra" # formatting
+							"statix" # lint
+							"deadnix" # deadcode
+							"flake-edit" # autofollow
+							# Fish
+							"fish_indent"
+						]
+						(_formatter: {enable = true;});
+				};
 				packages = let
 					pkgName = "fish-nixenv";
 				in {
