@@ -32,8 +32,10 @@ You can install the `default` package of this flake using Nix on all Linux distr
 ```nix
 inputs = {
 	…
-	chromaleon = {
-		type="github"; owner="drazape"; repo="ChromaLeon-flake";
+	fish-nixenv = {
+		type = "github";
+		owner = "Drazape";
+		repo = "fish-nixenv";
 		inputs.nixpkgs.follows = "nixpkgs"; # optional
 	};
 	…
@@ -41,13 +43,30 @@ inputs = {
 …
 ```
 
-2. Simply install the `default` package in your system environment from the added input in a module.
+2. Install the `default` package in your system environment from the added input in a module.
 ```nix
-environment.systemPackages = [
-	…
-	inputs.chromaleon.packages.${pkgs.stdenvNoCC.hostPlatform.system}.default
-	…
-];
+{ inputs, pkgs, ... }: {
+	environment.systemPackages = [
+		…
+		inputs.fish-nixenv.packages.${pkgs.stdenv.hostPlatform.system}.default
+		…
+	];
+}
+```
+
+Alternatively, add the flake's overlay and install `pkgs.fish-nixenv`.
+```nix
+{ inputs, pkgs, ... }: {
+	nixpkgs.overlays = [
+		inputs.fish-nixenv.overlays.default
+	];
+
+	environment.systemPackages = [
+		…
+		pkgs.fish-nixenv
+		…
+	];
+}
 ```
 
 
