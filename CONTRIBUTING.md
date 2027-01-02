@@ -3,9 +3,7 @@ Contribution to the primary codebase doesn't have any special instructions.
 The [user documentation](https://drazape.github.io/fish-subAbbr/ "The documentation for both the users and distributors") is available to learn how to make and contributing packages
 
 # Git Branching
-The `develop` bookmark is used for the following:
-- Basing commits upon, downstream
-- Pushing revisions to, upstream
+This repository uses the [GitLab flow](https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/ "official article").
 
 # Documentation
 The following sections provide guidance on contributing to the project's documentation
