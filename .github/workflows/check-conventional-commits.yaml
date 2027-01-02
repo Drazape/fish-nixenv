@@ -3,6 +3,10 @@ name: Conventional Commits
 on:
   pull_request:
   push:
+    branches-ignore:
+      # already performed on protected branches
+      - main
+      - production
 
 permissions:
   contents: read   

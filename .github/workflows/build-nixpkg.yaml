@@ -1,9 +1,13 @@
-name: Build
+name: Build Nixpkg
 
 on:
+  workflow_call:
   push:
     branches-ignore:
       - 'gh-pages'
+      # already performed on protected branch
+      - main
+      - production # ran as a job during release
   pull_request:
 
 permissions:
