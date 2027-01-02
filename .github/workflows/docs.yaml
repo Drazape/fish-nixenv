@@ -1,7 +1,10 @@
 name: Documentation
 
 on:
+  workflow_call:
   push:
+    branches-ignore:
+      - production # ran as a job during release
   pull_request:
 
 jobs:
